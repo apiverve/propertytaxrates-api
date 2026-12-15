@@ -1,0 +1,120 @@
+openapi: 3.0.4
+info:
+  title: Property Tax Rates
+  description: >-
+    Property Tax Rates is a property tax rate API that returns the effective
+    property tax rate for about 3,200 US counties and Puerto Rico municipios
+    from US Census data. Look up a county by name and state, by FIPS code or by
+    ZIP code and get its effective rate, while paid plans add the median real
+    estate taxes paid (with and without a mortgage), the median home value, the
+    state and national average rates, and the county's national and in-state
+    rank and percentile.
+  termsOfService: https://apiverve.com/terms/
+  contact:
+    name: APIVerve Support
+    email: hello@apiverve.com
+    url: https://apiverve.com/contact
+  version: 1.0.0
+externalDocs:
+  description: Learn more about APIVerve
+  url: https://docs.apiverve.com?utm_source=openapi
+servers:
+  - url: https://api.apiverve.com/
+paths:
+  /v1/propertytaxrates:
+    get:
+      summary: Property Tax Rates
+      description: >-
+        Effective property tax rate for a US county, by county name and state,
+        FIPS code or ZIP code
+      operationId: propertytaxrates
+      parameters:
+        - name: county
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            County name, with or without County, Parish or Borough (Cook,
+            Orleans Parish, St. Louis city). Needs state
+          example: Cook
+        - name: state
+          in: query
+          schema:
+            type: string
+          required: false
+          description: Two-letter state code or state name, used with county
+          example: IL
+        - name: fips
+          in: query
+          schema:
+            type: string
+          required: false
+          description: Five-digit county FIPS code
+          example: '17031'
+        - name: zip
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            Five-digit US ZIP code or ZIP+4; resolves to the county holding most
+            of the ZIP's land
+          example: '60601'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: status
+                  error:
+                    type: string
+                    description: error
+                  data:
+                    type: object
+                    description: data
+              example:
+                status: ok
+                error: null
+                data:
+                  county: Cook County
+                  state: Illinois
+                  stateCode: IL
+                  fips: '17031'
+                  effectiveTaxRate: 1.91
+                  rateIsLowerBound: false
+                  acsYear: 2024
+                  medianTaxesPaid: 6191
+                  medianTaxesWithMortgage: 6502
+                  medianTaxesWithoutMortgage: 5638
+                  medianHomeValue: 324500
+                  taxesTopCoded: false
+                  homeValueTopCoded: false
+                  stateAverageRate: 2.01
+                  stateMedianTaxesPaid: 5298
+                  stateMedianHomeValue: 263300
+                  nationalAverageRate: 0.94
+                  nationalRank: 111
+                  nationalPercentile: 96.5
+                  countiesRanked: 3207
+                  stateRank: 41
+                  stateCountiesRanked: 102
+        '401':
+          description: Your request was not authorized, or your API Key was invalid
+        '404':
+          description: Requested resource was not found
+        '500':
+          description: A server error has occurred, try again later
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-api-key
+      in: header
+security:
+  - api_key: []
