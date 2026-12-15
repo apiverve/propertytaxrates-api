@@ -1,0 +1,16 @@
+name: apiverve_propertytaxrates
+description: "Property Tax Rates is a property tax rate API that returns the effective property tax rate for about 3,200 US counties and Puerto Rico municipios from US Census data. Look up a county by name and state, by FIPS code or by ZIP code and get its effective rate, while paid plans add the median real estate taxes paid (with and without a mortgage), the median home value, the state and national average rates, and the county's national and in-state rank and percentile."
+version: 1.2.8
+homepage: https://apiverve.com/marketplace/propertytaxrates?utm_source=dart&utm_medium=referral&utm_content=homepage
+repository: https://github.com/apiverve/propertytaxrates-api/tree/main/dart
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  http: ^1.1.0
+  http_parser: ^4.0.0
+
+dev_dependencies:
+  lints: ^3.0.0
+  test: ^1.24.0
